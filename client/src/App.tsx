@@ -8,8 +8,8 @@ import Home from "./pages/Home";
 import Products from "./pages/Products";
 import Recommendations from "./pages/Recommendations";
 import Cart from "./pages/Cart";
-
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
