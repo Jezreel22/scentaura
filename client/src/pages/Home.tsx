@@ -107,47 +107,51 @@ export default function Home() {
           </div>
 
           {/* Right: Hero Image */}
-          <div className="relative h-96 md:h-[500px] rounded-2xl overflow-hidden shadow-2xl">
+          <div className="flex justify-center lg:justify-end">
             <img
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663573911172/8uqDjVH6tjYVHsravFerGf/product-rose-gold-essence-88ajPqFSUR4ZtJkrXcSRGV.webp"
-              alt="Luxury Perfume"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              src="/manus-storage/product-rose-gold-essence.png"
+              alt="Rose Gold Essence Perfume"
+              className="w-full max-w-md h-auto object-cover rounded-lg shadow-xl"
             />
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="bg-gray-50 py-20 md:py-28">
+      <section className="py-20 md:py-28 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-4xl md:text-5xl text-center mb-16 font-bold text-gray-900" style={{ fontFamily: "'Georgia', serif" }}>
-            Why Choose ScentAura
-          </h3>
-          <div className="grid md:grid-cols-3 gap-12">
+          <div className="text-center mb-16">
+            <h3 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Georgia', serif" }}>
+              Why Choose ScentAura?
+            </h3>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto font-light">
+              We combine luxury fragrances with personalized recommendations based on your skin type.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: Sparkles,
                 title: "Personalized Recommendations",
-                description: "Our AI-powered system matches you with products based on your skin type and preferences.",
+                description: "Our AI-powered quiz matches you with products perfect for your skin type and preferences."
               },
               {
                 icon: Heart,
-                title: "Curated Selection",
-                description: "Handpicked premium perfumes and body care products from luxury brands worldwide.",
+                title: "Premium Selection",
+                description: "Curated collection of luxury perfumes and body lotions from top international brands."
               },
               {
-                icon: ShoppingBag,
-                title: "Seamless Shopping",
-                description: "Easy browsing, filtering by price and skin type, and secure checkout.",
-              },
+                icon: Star,
+                title: "Expert Guidance",
+                description: "Get expert tips on fragrance selection, skincare compatibility, and product usage."
+              }
             ].map((feature, idx) => {
               const Icon = feature.icon;
               return (
-                <div key={idx} className="space-y-4">
-                  <div className="w-14 h-14 rounded-lg bg-amber-100 flex items-center justify-center">
-                    <Icon className="w-7 h-7 text-amber-600" />
-                  </div>
-                  <h4 className="text-xl font-bold text-gray-900">{feature.title}</h4>
+                <div key={idx} className="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
+                  <Icon className="w-12 h-12 text-amber-600 mb-4" />
+                  <h4 className="text-xl font-semibold text-gray-900 mb-3">{feature.title}</h4>
                   <p className="text-gray-600 leading-relaxed font-light">{feature.description}</p>
                 </div>
               );
@@ -178,38 +182,72 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-gray-200 bg-gray-50 py-12">
+      <footer className="border-t border-gray-200 bg-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div className="space-y-2">
-              <h4 className="font-bold text-gray-900">About</h4>
-              <p className="text-sm text-gray-600 font-light">Luxury perfume and body care for everyone.</p>
+          {/* Main Footer Content */}
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 mb-12">
+            {/* Brand Section */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-6 h-6 text-amber-600" />
+                <h3 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Georgia', serif" }}>ScentAura</h3>
+              </div>
+              <p className="text-sm text-gray-600 leading-relaxed font-light max-w-xs">
+                Discover luxury perfumes and body care products tailored to your unique skin type and preferences.
+              </p>
             </div>
-            <div className="space-y-2">
-              <h4 className="font-bold text-gray-900">Shop</h4>
-              <ul className="space-y-1 text-sm text-gray-600 font-light">
-                <li><button onClick={() => setLocation("/products")} className="hover:text-amber-600 transition-colors">All Products</button></li>
-                <li><button onClick={() => setLocation("/recommendations")} className="hover:text-amber-600 transition-colors">Recommendations</button></li>
+
+            {/* Shop Section */}
+            <div className="space-y-4">
+              <h4 className="font-semibold text-gray-900 text-sm uppercase tracking-wider">Shop</h4>
+              <ul className="space-y-3">
+                <li><button onClick={() => setLocation("/products")} className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">All Products</button></li>
+                <li><button onClick={() => setLocation("/products")} className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Perfumes</button></li>
+                <li><button onClick={() => setLocation("/products")} className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Body Lotions</button></li>
+                <li><button onClick={() => setLocation("/recommendations")} className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Find Your Scent</button></li>
               </ul>
             </div>
-            <div className="space-y-2">
-              <h4 className="font-bold text-gray-900">Support</h4>
-              <ul className="space-y-1 text-sm text-gray-600 font-light">
-                <li><a href="#" className="hover:text-amber-600 transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-amber-600 transition-colors">FAQ</a></li>
+
+            {/* Support Section */}
+            <div className="space-y-4">
+              <h4 className="font-semibold text-gray-900 text-sm uppercase tracking-wider">Support</h4>
+              <ul className="space-y-3">
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Contact Us</a></li>
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Shipping Info</a></li>
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Returns</a></li>
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">FAQ</a></li>
               </ul>
             </div>
-            <div className="space-y-2">
-              <h4 className="font-bold text-gray-900">Legal</h4>
-              <ul className="space-y-1 text-sm text-gray-600 font-light">
-                <li><a href="#" className="hover:text-amber-600 transition-colors">Privacy</a></li>
-                <li><a href="#" className="hover:text-amber-600 transition-colors">Terms</a></li>
+
+            {/* Company Section */}
+            <div className="space-y-4">
+              <h4 className="font-semibold text-gray-900 text-sm uppercase tracking-wider">Company</h4>
+              <ul className="space-y-3">
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">About Us</a></li>
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Our Story</a></li>
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Sustainability</a></li>
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Blog</a></li>
+              </ul>
+            </div>
+
+            {/* Legal Section */}
+            <div className="space-y-4">
+              <h4 className="font-semibold text-gray-900 text-sm uppercase tracking-wider">Legal</h4>
+              <ul className="space-y-3">
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Privacy Policy</a></li>
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Terms of Service</a></li>
+                <li><a href="#" className="text-sm text-gray-600 hover:text-amber-600 transition-colors font-light">Cookie Policy</a></li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-200 pt-8 flex items-center justify-between">
-            <p className="text-sm text-gray-500 font-light">© 2026 ScentAura. All rights reserved.</p>
-            <p className="text-sm text-gray-500 font-light">Crafted with care</p>
+
+          {/* Divider */}
+          <div className="border-t border-gray-200 pt-8">
+            {/* Bottom Footer */}
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <p className="text-xs text-gray-500 font-light">© 2026 ScentAura. All rights reserved. | Premium Fragrances & Body Care</p>
+              <p className="text-xs text-gray-500 font-light">✨ Crafted with passion for luxury & elegance</p>
+            </div>
           </div>
         </div>
       </footer>
