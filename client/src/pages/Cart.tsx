@@ -45,20 +45,24 @@ export default function Cart() {
     return (
       <div className="min-h-screen bg-white">
         <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
-          <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-6">
-            <button onClick={() => setLocation("/")} className="flex items-center gap-2 hover:text-amber-600">
+          <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-4">
+            <button onClick={() => setLocation("/")} className="flex items-center gap-2 hover:text-amber-600 transition-colors">
               <ChevronLeft className="w-5 h-5" />
-              <span className="text-lg font-semibold text-gray-900">Back</span>
+              <span className="text-base sm:text-lg font-semibold text-gray-900">Back</span>
             </button>
-            <h1 className="text-3xl font-bold text-gray-900" style={{ fontFamily: "'Georgia', serif" }}>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900" style={{ fontFamily: "'Georgia', serif" }}>
               Shopping Cart
             </h1>
-            <div className="w-20"></div>
+            <div className="w-16 sm:w-20"></div>
           </nav>
         </header>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center space-y-6">
-          <p className="text-xl text-gray-600 font-light">Please sign in to view your cart</p>
-          <a href={getLoginUrl()} className="inline-block bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-lg font-semibold">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 text-center space-y-6">
+          <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto" />
+          <p className="text-lg sm:text-xl text-gray-600 font-light">Please sign in to view your cart</p>
+          <a
+            href={getLoginUrl()}
+            className="inline-block bg-amber-600 hover:bg-amber-700 text-white px-6 sm:px-8 py-2 sm:py-2.5 text-sm sm:text-base font-semibold rounded-lg transition-colors"
+          >
             Sign In
           </a>
         </div>
@@ -70,125 +74,157 @@ export default function Cart() {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-6">
-          <button onClick={() => setLocation("/")} className="flex items-center gap-2 hover:text-amber-600">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-4">
+          <button onClick={() => setLocation("/")} className="flex items-center gap-2 hover:text-amber-600 transition-colors">
             <ChevronLeft className="w-5 h-5" />
-            <span className="text-lg font-semibold text-gray-900">Back</span>
+            <span className="text-base sm:text-lg font-semibold text-gray-900">Back</span>
           </button>
-          <h1 className="text-3xl font-bold text-gray-900" style={{ fontFamily: "'Georgia', serif" }}>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900" style={{ fontFamily: "'Georgia', serif" }}>
             Shopping Cart
           </h1>
-          <div className="w-20"></div>
+          <div className="w-16 sm:w-20"></div>
         </nav>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Cart Items */}
-          <div className="lg:col-span-2">
-            {cartItems.length === 0 ? (
-              <div className="text-center py-12">
-                <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <p className="text-xl text-gray-600 font-light mb-6">Your cart is empty</p>
-                <Button
-                  onClick={() => setLocation("/products")}
-                  className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-lg font-semibold"
-                >
-                  Continue Shopping
-                </Button>
-              </div>
-            ) : (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+        {cartItems.length === 0 ? (
+          <div className="text-center py-12 lg:py-16 space-y-6">
+            <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto" />
+            <div className="space-y-2">
+              <p className="text-lg sm:text-xl text-gray-600 font-light">Your cart is empty</p>
+              <p className="text-sm sm:text-base text-gray-500 font-light">Start shopping to add items to your cart</p>
+            </div>
+            <Button
+              onClick={() => setLocation("/products")}
+              className="bg-amber-600 hover:bg-amber-700 text-white px-6 sm:px-8 py-2 sm:py-2.5 text-sm sm:text-base font-semibold rounded-lg inline-block"
+            >
+              Continue Shopping
+            </Button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            {/* Cart Items */}
+            <div className="lg:col-span-2 space-y-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 lg:mb-6">Items in Cart ({cartItems.length})</h2>
+              
               <div className="space-y-4">
                 {cartItems.map((item) => (
-                  <div key={item.id} className="flex gap-4 p-4 border border-gray-200 rounded-lg">
-                    <img
-                      src={item.product?.image}
-                      alt={item.product?.name}
-                      className="w-24 h-24 object-cover rounded-lg"
-                    />
-                    <div className="flex-1">
-                      <h3 className="text-lg font-bold text-gray-900">{item.product?.name}</h3>
-                      <p className="text-gray-600 text-sm font-light mb-2">{item.product?.description}</p>
-                      <p className="text-2xl font-bold text-gray-900">${item.product?.price}</p>
+                  <div key={item.id} className="flex gap-4 p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                    {/* Product Image */}
+                    <div className="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 bg-gray-100 rounded-lg overflow-hidden">
+                      <img
+                        src={item.product?.image}
+                        alt={item.product?.name}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
-                    <div className="flex flex-col items-end justify-between">
-                      <button
-                        onClick={() => removeFromCartMutation.mutate({ cartItemId: item.id })}
-                        className="p-2 hover:bg-red-50 rounded-lg transition-colors"
-                      >
-                        <Trash2 className="w-5 h-5 text-red-600" />
-                      </button>
-                      <div className="flex items-center gap-2 border border-gray-300 rounded-lg">
-                        <button
-                          onClick={() =>
-                            updateQuantityMutation.mutate({
-                              cartItemId: item.id,
-                              quantity: Math.max(1, item.quantity - 1),
-                            })
-                          }
-                          className="px-2 py-1 hover:bg-gray-100"
-                        >
-                          -
-                        </button>
-                        <span className="px-3 font-semibold">{item.quantity}</span>
-                        <button
-                          onClick={() =>
-                            updateQuantityMutation.mutate({
-                              cartItemId: item.id,
-                              quantity: item.quantity + 1,
-                            })
-                          }
-                          className="px-2 py-1 hover:bg-gray-100"
-                        >
-                          +
-                        </button>
+
+                    {/* Product Info */}
+                    <div className="flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 className="text-base sm:text-lg font-semibold text-gray-900 line-clamp-2">{item.product?.name}</h3>
+                        <p className="text-xs sm:text-sm text-gray-600 font-light mt-1">{item.product?.category === "perfume" ? "Perfume" : "Body Lotion"}</p>
+                      </div>
+
+                      {/* Quantity and Price */}
+                      <div className="flex items-center justify-between mt-3">
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() =>
+                              updateQuantityMutation.mutate({
+                                cartItemId: item.id,
+                                quantity: Math.max(1, item.quantity - 1),
+                              })
+                            }
+                            className="px-2 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm font-medium"
+                          >
+                            −
+                          </button>
+                          <span className="px-3 py-1 text-sm font-medium">{item.quantity}</span>
+                          <button
+                            onClick={() =>
+                              updateQuantityMutation.mutate({
+                                cartItemId: item.id,
+                                quantity: item.quantity + 1,
+                              })
+                            }
+                            className="px-2 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm font-medium"
+                          >
+                            +
+                          </button>
+                        </div>
+
+                        <div className="text-right">
+                          <p className="text-lg sm:text-xl font-bold text-amber-600">
+                            ${(parseFloat(item.product?.price as any) * item.quantity).toFixed(2)}
+                          </p>
+                          <p className="text-xs sm:text-sm text-gray-500 font-light">
+                            ${item.product?.price} each
+                          </p>
+                        </div>
                       </div>
                     </div>
+
+                    {/* Remove Button */}
+                    <button
+                      onClick={() => removeFromCartMutation.mutate({ cartItemId: item.id })}
+                      className="text-gray-400 hover:text-red-600 transition-colors flex-shrink-0 p-2"
+                    >
+                      <Trash2 className="w-5 h-5" />
+                    </button>
                   </div>
                 ))}
               </div>
-            )}
-          </div>
+            </div>
 
-          {/* Order Summary */}
-          {cartItems.length > 0 && (
+            {/* Order Summary */}
             <div className="lg:col-span-1">
-              <div className="bg-gray-50 p-6 rounded-xl sticky top-24">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">Order Summary</h2>
-                <div className="space-y-4 mb-6 pb-6 border-b border-gray-200">
-                  <div className="flex justify-between">
+              <div className="sticky top-20 bg-gray-50 rounded-lg p-6 space-y-4 border border-gray-200">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900">Order Summary</h3>
+
+                <div className="space-y-2 border-b border-gray-200 pb-4">
+                  <div className="flex justify-between text-sm sm:text-base">
                     <span className="text-gray-600 font-light">Subtotal</span>
-                    <span className="font-semibold text-gray-900">${total.toFixed(2)}</span>
+                    <span className="font-medium">${total.toFixed(2)}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between text-sm sm:text-base">
                     <span className="text-gray-600 font-light">Shipping</span>
-                    <span className="font-semibold text-gray-900">{total >= 50 ? "FREE" : "$10.00"}</span>
+                    <span className="font-medium text-green-600">Free</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between text-sm sm:text-base">
                     <span className="text-gray-600 font-light">Tax</span>
-                    <span className="font-semibold text-gray-900">${(total * 0.08).toFixed(2)}</span>
+                    <span className="font-medium">${(total * 0.1).toFixed(2)}</span>
                   </div>
                 </div>
-                <div className="flex justify-between mb-6">
-                  <span className="text-lg font-bold text-gray-900">Total</span>
-                  <span className="text-2xl font-bold text-amber-600">
-                    ${(total + (total >= 50 ? 0 : 10) + total * 0.08).toFixed(2)}
-                  </span>
+
+                <div className="flex justify-between text-lg sm:text-xl font-bold">
+                  <span>Total</span>
+                  <span className="text-amber-600">${(total * 1.1).toFixed(2)}</span>
                 </div>
+
                 <Button
                   onClick={handleCheckout}
                   disabled={createOrderMutation.isPending}
-                  className="w-full bg-amber-600 hover:bg-amber-700 text-white py-3 rounded-lg font-semibold"
+                  className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 text-white py-2.5 sm:py-3 text-sm sm:text-base font-semibold rounded-lg transition-colors"
                 >
                   {createOrderMutation.isPending ? "Processing..." : "Checkout"}
                 </Button>
-                <p className="text-xs text-gray-500 text-center mt-4 font-light">
+
+                <Button
+                  onClick={() => setLocation("/products")}
+                  variant="outline"
+                  className="w-full px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold border-2 border-gray-300 hover:bg-gray-100 rounded-lg"
+                >
+                  Continue Shopping
+                </Button>
+
+                <p className="text-xs text-gray-500 font-light text-center">
                   Free shipping on orders over $50
                 </p>
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );
