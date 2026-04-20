@@ -1,7 +1,7 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
-import { Heart, ShoppingBag, Sparkles, Star } from "lucide-react";
+import { Heart, ShoppingBag, Sparkles, Star, LogOut } from "lucide-react";
 import { getLoginUrl } from "@/const";
 
 export default function Home() {
@@ -40,9 +40,20 @@ export default function Home() {
               <span className="absolute top-1 right-1 w-2 h-2 bg-amber-600 rounded-full"></span>
             </button>
             {isAuthenticated ? (
-              <div className="text-sm text-gray-600">Hi, {user?.name}</div>
+              <div className="flex items-center gap-4">
+                <span className="text-sm text-gray-600 hidden sm:inline">Hi, {user?.name}</span>
+                <button
+                  onClick={() => {
+                    window.location.href = "/api/auth/logout";
+                  }}
+                  className="text-gray-700 hover:text-red-600 transition-colors font-medium flex items-center gap-2 text-sm sm:text-base"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span className="hidden sm:inline">Logout</span>
+                </button>
+              </div>
             ) : (
-              <a href={getLoginUrl()} className="text-amber-600 hover:text-amber-700 font-medium">
+              <a href={getLoginUrl()} className="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-medium text-sm sm:text-base transition-colors">
                 Sign In
               </a>
             )}

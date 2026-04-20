@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
-import { Star, ShoppingBag, ChevronLeft, Sparkles } from "lucide-react";
+import { Star, ShoppingBag, ChevronLeft, Sparkles, LogOut } from "lucide-react";
 
 export default function Recommendations() {
   const [, setLocation] = useLocation();
@@ -46,7 +47,22 @@ export default function Recommendations() {
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900" style={{ fontFamily: "'Georgia', serif" }}>
             Find Your Scent
           </h1>
-          <div className="w-16 sm:w-20"></div>
+          <div className="flex items-center gap-3">
+            {useAuth().user && (
+              <>
+                <span className="text-xs sm:text-sm text-gray-600 hidden sm:inline">Hi, {useAuth().user?.name}</span>
+                <button
+                  onClick={() => {
+                    window.location.href = "/api/auth/logout";
+                  }}
+                  className="text-gray-700 hover:text-red-600 transition-colors font-medium flex items-center gap-1 text-xs sm:text-sm"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span className="hidden sm:inline">Logout</span>
+                </button>
+              </>
+            )}
+          </div>
         </nav>
       </header>
 
