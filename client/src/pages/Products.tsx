@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Star, ShoppingBag, ChevronLeft, Sparkles, LogOut } from "lucide-react";
 
 export default function Products() {
+  const { logout } = useAuth();
   const [, setLocation] = useLocation();
   const [selectedCategory, setSelectedCategory] = useState<"all" | "perfume" | "lotion">("all");
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 150]);
@@ -45,9 +46,7 @@ export default function Products() {
               <>
                 <span className="text-xs sm:text-sm text-gray-600 hidden sm:inline">Hi, {useAuth().user?.name}</span>
                 <button
-                  onClick={() => {
-                    window.location.href = "/api/auth/logout";
-                  }}
+                  onClick={() => logout()}
                   className="text-gray-700 hover:text-red-600 transition-colors font-medium flex items-center gap-1 text-xs sm:text-sm"
                 >
                   <LogOut className="w-4 h-4" />

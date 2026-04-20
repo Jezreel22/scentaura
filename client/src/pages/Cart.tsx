@@ -6,7 +6,7 @@ import { Trash2, ChevronLeft, ShoppingBag, LogOut } from "lucide-react";
 import { getLoginUrl } from "@/const";
 
 export default function Cart() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const [, setLocation] = useLocation();
   
   const { data: cartItems = [], refetch } = trpc.cart.list.useQuery(undefined, {
@@ -87,9 +87,7 @@ export default function Cart() {
               <>
                 <span className="text-xs sm:text-sm text-gray-600 hidden sm:inline">Hi, {useAuth().user?.name}</span>
                 <button
-                  onClick={() => {
-                    window.location.href = "/api/auth/logout";
-                  }}
+                  onClick={() => logout()}
                   className="text-gray-700 hover:text-red-600 transition-colors font-medium flex items-center gap-1 text-xs sm:text-sm"
                 >
                   <LogOut className="w-4 h-4" />

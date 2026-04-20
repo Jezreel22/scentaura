@@ -5,7 +5,7 @@ import { Heart, ShoppingBag, Sparkles, Star, LogOut } from "lucide-react";
 import { getLoginUrl } from "@/const";
 
 export default function Home() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const [, setLocation] = useLocation();
 
   return (
@@ -43,9 +43,7 @@ export default function Home() {
               <div className="flex items-center gap-4">
                 <span className="text-sm text-gray-600 hidden sm:inline">Hi, {user?.name}</span>
                 <button
-                  onClick={() => {
-                    window.location.href = "/api/auth/logout";
-                  }}
+                  onClick={() => logout()}
                   className="text-gray-700 hover:text-red-600 transition-colors font-medium flex items-center gap-2 text-sm sm:text-base"
                 >
                   <LogOut className="w-4 h-4" />

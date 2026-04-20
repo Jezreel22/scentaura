@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Star, ShoppingBag, ChevronLeft, Sparkles, LogOut } from "lucide-react";
 
 export default function Recommendations() {
+  const { logout } = useAuth();
   const [, setLocation] = useLocation();
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [skinType, setSkinType] = useState<string | null>(null);
@@ -52,9 +53,7 @@ export default function Recommendations() {
               <>
                 <span className="text-xs sm:text-sm text-gray-600 hidden sm:inline">Hi, {useAuth().user?.name}</span>
                 <button
-                  onClick={() => {
-                    window.location.href = "/api/auth/logout";
-                  }}
+                  onClick={() => logout()}
                   className="text-gray-700 hover:text-red-600 transition-colors font-medium flex items-center gap-1 text-xs sm:text-sm"
                 >
                   <LogOut className="w-4 h-4" />
